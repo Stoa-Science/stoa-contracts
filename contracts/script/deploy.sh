@@ -21,6 +21,13 @@ for name in USDC_ADDRESS TREASURY_ADDRESS DISCIPLINE_POOL_ADDRESS PAYOUT_VAULT_A
   fi
 done
 
+export PATH="${PATH}:${HOME}/.foundry/bin"
+
+if ! command -v forge >/dev/null 2>&1 || ! command -v cast >/dev/null 2>&1; then
+  echo "Foundry (forge, cast) is not installed." >&2
+  exit 1
+fi
+
 chain="$(cast chain-id --rpc-url "${BASE_SEPOLIA_RPC_URL}")"
 if [[ "${chain}" != "84532" ]]; then
   echo "Refusing to deploy. Chain ${chain} is not Base Sepolia (84532)." >&2
