@@ -10,8 +10,9 @@
 		"node": ">=22"
 	},
 	"scripts": {
+		"lint:sh": "bash -n scripts/phase4-anvil.sh scripts/phase4-exit-gate.sh contracts/script/deploy.sh",
 		"test": "cd contracts && forge test -vv",
-		"test:anvil": "bash scripts/phase4-anvil.sh"
+		"test:anvil": "bash scripts/phase4-exit-gate.sh"
 	},
 	"devDependencies": {}
 }

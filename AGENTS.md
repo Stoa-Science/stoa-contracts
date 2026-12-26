@@ -10,7 +10,7 @@ This repository holds the Stoa escrow contracts (`contracts/`, Foundry, `StoaPro
 - **Networks:** local anvil and Base Sepolia only. Never deploy to mainnet.
 
 ## Mandatory Context Routing
-Read the relevant specification in `docs/` BEFORE designing or modifying code in that domain:
+Read the relevant specification in `Stoa-Science/stoa-web` BEFORE designing or modifying code in that domain:
 1. UI copy, researcher workflows, Open Foundations, or OSF imports -> `docs/01-product-and-lifecycle.md` in Stoa-Science/stoa-web
 2. Workspace structure, Rust `gix` VCS, Git LFS server/client, or Tauri editor -> `docs/02-architecture-and-vcs.md` in Stoa-Science/stoa-web
 3. SQL migrations, RLS policies, Edge Functions, or ORCID OAuth -> `docs/03-database-and-auth.md` in Stoa-Science/stoa-web
@@ -20,7 +20,7 @@ Read the relevant specification in `docs/` BEFORE designing or modifying code in
 ## Non-Negotiable Engineering Invariants
 1. **No Raw Git or Crypto Exposed to Users:** Researchers click "Save Draft" or "Publish Revision" in the Tauri/Web editor; donors pay with fiat cards. Never surface raw Git/Git LFS CLI prompts, seed phrases, or gas fee prompts in UI flows.
 2. **No Server-Side Arbitrary Code Execution:** Stoa renders R (`.Rmd`), Python, and Jupyter outputs statically via the Smart Parser. Never build remote code execution sandboxes.
-3. **Zero Hardcoded Secrets:** All API keys, RPC endpoints, and Supabase credentials must load via environment variables with `.env.example` templates.
+3. **Zero Hardcoded Secrets:** All API keys, RPC endpoints, and deployer or oracle keys must load via environment variables with `.env.example` templates.
 4. **Inclusive Scientific Framing:** Use broad terminology (*researchers, field studies, computational models, clinical trials, grassroots discovery*) rather than limiting copy to wet labs.
 
 ## Private working notes

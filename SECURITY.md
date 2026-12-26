@@ -13,18 +13,19 @@ We will acknowledge the report and work on a fix before any public disclosure.
 ## What to include
 
 - The version or commit you tested.
-- Whether the issue is in the web app, the desktop app, the database policies, an edge function, or the escrow contract.
-- The impact: data exposure, a broken access check, or a fund movement on a test network.
+- Whether the issue is in `contracts/src/StoaProjectEscrow.sol`, `contracts/src/DeployGuard.sol`, or the deployment and exit-gate scripts (`contracts/script/`, `scripts/`).
+- The impact: unauthorized fund movement, signature replay or malleability, accounting or rounding loss, denial of cascade, or network-guard bypass.
 
 ## Out of scope
 
-- Mainnet deployment. Stoa refuses mainnet chain ids and live Stripe keys. Do not send a mainnet key.
-- Missing rate limits or scanners against a local Supabase stack you started yourself.
-- Findings that require a stolen service role key. Treat that key as compromised and rotate it.
+- Issues solely in the web app, desktop app, shared packages, or Supabase database policies and Edge Functions. Report those on their respective `Stoa-Science` repositories.
+- Mainnet deployment. Stoa contracts refuse mainnet chain ids. Do not send a mainnet key.
+- Findings that only affect local Anvil dev accounts or test mocks (`MockUSDC`, `ReentrantUSDC`, `SilentUSDC`) in `contracts/test/`.
+- Findings that require a compromised deployer private key or oracle private key. Treat compromised keys as rotated via `setOracle` or redeployment.
 
 ## Dependency exceptions
 
-`pnpm audit` ignores one advisory, `GHSA-fc5q-39xc-vjpf` (`picomatch` 4.0.7), through 2027-01-24. It is a dev and build-time package only. The reason, the review date, and how to remove the ignore are in `docs/audit-exceptions.md`. The CI audit job fails after that date if the ignore is still present.
+This repository has no Node.js runtime or development dependencies (`package.json` only defines Foundry convenience scripts). `forge-std` is pinned in `contracts/foundry.lock` and used for tests and scripts only. There are no active dependency audit exceptions.
 
 ## Supported versions
 
